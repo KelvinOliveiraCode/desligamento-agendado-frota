@@ -6,7 +6,7 @@
 
 ## O que é
 
-**Desligamento/reinício agendado de estações de trabalho** (Suporte TI): um **módulo PowerShell 5.1** que é um wrapper seguro em torno do `shutdown.exe` (`/s`, `/r`, `/t`, `/a`). Agenda desligamentos com formatos flexíveis de tempo, registra cada agendamento em um **log de execução** e permite listar e **cancelar** os pendentes. **Não agenda nada ao ser carregado** — o invocador de shutdown é um *seam* substituível (o que permite testar sem desligar nada de verdade).
+**Desligamento/reinício agendado de estações de trabalho** (Suporte TI): um **módulo PowerShell 5.1** que é um wrapper seguro em torno do `shutdown.exe` (`/s`, `/r`, `/t`, `/a`). Agenda desligamentos com formatos flexíveis de tempo, registra cada agendamento em um **log de execução** e permite listar e **cancelar** os pendentes. **Não agenda nada ao ser carregado**, o invocador de shutdown é um *seam* substituível (o que permite testar sem desligar nada de verdade).
 
 ## Status
 
@@ -19,7 +19,7 @@ Ferramenta de suporte funcional (MVP), testada (13 testes Pester).
 - **Cancelar** (`Cancelar-Agendamento`): aborta o agendamento pendente (`/a`).
 - **Listar** (`Listar-Agendamentos`): pendentes a partir do log.
 - **Log** (`Escrever-Log`/`Obter-Log`): cada ação registrada em `%TEMP%\desligamento-agendado-frota.log`.
-- **Seam de teste**: `$script:InvocadorShutdown` é substituído nos testes por um scriptblock que só grava os argumentos (nenhum desligamento real).
+- Seam de teste: `$script:InvocadorShutdown` é substituído nos testes por um scriptblock que só grava os argumentos (nenhum desligamento real).
 
 ## Arquitetura
 
@@ -38,11 +38,11 @@ flowchart LR
 ## Stack
 
 - Windows PowerShell 5.1 (não precisa de PS7)
-- Pester 3.4.0 (testes) — incluído no Windows 10
+- Pester 3.4.0 (testes), incluído no Windows 10
 
 ## Estrutura do repositório
 
-```
+```text
 desligamento-agendado-frota/
 ├── desligamento.ps1              # módulo (cmdlets)
 ├── tests/Desligamento.Tests.ps1  # suíte Pester
@@ -86,8 +86,8 @@ Os testes **não desligam nada de verdade**: o invocador de shutdown é intercep
 ## Decisões técnicas e trade-offs
 
 - **Wrapper em torno de shutdown.exe** em vez de tarefas agendadas do Windows: mais simples e reversível (abort nativo); em troca, o agendamento vive no processo do SO, não no Agendador de Tarefas.
-- **Seam `InvocadorShutdown`**: permite testar sem efeitos colaterais; o módulo não agenda nada só por ser carregado.
-- **Log em `%TEMP%`**: rastreio simples das ações; não é log centralizado.
+- Seam `InvocadorShutdown`: permite testar sem efeitos colaterais; o módulo não agenda nada só por ser carregado.
+- Log em `%TEMP%`: rastreio simples das ações; não é log centralizado.
 
 ## Limitações conhecidas e roadmap
 
@@ -100,4 +100,4 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)

@@ -6,7 +6,7 @@
 
 ## What it is
 
-**Scheduled shutdown/restart of workstations** (IT support): a **PowerShell 5.1 module** that is a safe wrapper around `shutdown.exe` (`/s`, `/r`, `/t`, `/a`). It schedules shutdowns with flexible time formats, records every scheduled action in an **execution log**, and lets you list and **cancel** pending ones. **Nothing is scheduled just by loading the module** — the shutdown invoker is a replaceable *seam* (which makes testing possible without shutting anything down).
+**Scheduled shutdown/restart of workstations** (IT support): a **PowerShell 5.1 module** that is a safe wrapper around `shutdown.exe` (`/s`, `/r`, `/t`, `/a`). It schedules shutdowns with flexible time formats, records every scheduled action in an **execution log**, and lets you list and **cancel** pending ones. **Nothing is scheduled just by loading the module**, the shutdown invoker is a replaceable *seam* (which makes testing possible without shutting anything down).
 
 ## Status
 
@@ -19,7 +19,7 @@ A working IT-support tool (MVP), tested (13 Pester tests).
 - **Cancel** (`Cancelar-Agendamento`): aborts the pending schedule (`/a`).
 - **List** (`Listar-Agendamentos`): pending items from the log.
 - **Log** (`Escrever-Log`/`Obter-Log`): every action recorded in `%TEMP%\desligamento-agendado-frota.log`.
-- **Test seam**: `$script:InvocadorShutdown` is replaced in tests by a scriptblock that only records the arguments (no real shutdown).
+- Test seam: `$script:InvocadorShutdown` is replaced in tests by a scriptblock that only records the arguments (no real shutdown).
 
 ## Architecture
 
@@ -38,11 +38,11 @@ flowchart LR
 ## Stack
 
 - Windows PowerShell 5.1 (PS7 not required)
-- Pester 3.4.0 (tests) — bundled with Windows 10
+- Pester 3.4.0 (tests), bundled with Windows 10
 
 ## Repository layout
 
-```
+```text
 desligamento-agendado-frota/
 ├── desligamento.ps1              # module (cmdlets)
 ├── tests/Desligamento.Tests.ps1  # Pester suite
@@ -86,8 +86,8 @@ The tests **do not shut anything down for real**: the shutdown invoker is interc
 ## Technical decisions and trade-offs
 
 - **A wrapper around shutdown.exe** instead of Windows scheduled tasks: simpler and reversible (native abort); the trade-off is that the schedule lives in the OS process, not in Task Scheduler.
-- **The `InvocadorShutdown` seam**: enables testing without side effects; the module schedules nothing just by being loaded.
-- **Log in `%TEMP%`**: simple action tracking; not centralised logging.
+- The `InvocadorShutdown` seam: enables testing without side effects; the module schedules nothing just by being loaded.
+- Log in `%TEMP%`: simple action tracking; not centralised logging.
 
 ## Known limitations and roadmap
 
@@ -100,4 +100,4 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
